@@ -1,5 +1,6 @@
 export async function fetchPortfolio() {
-  const res = await fetch('http://localhost:3001/api/portfolio', {
+  console.log('Fetching portfolio from:', process.env.NEXT_PUBLIC_SERVER_URL);
+  const res = await fetch(process.env.NEXT_PUBLIC_SERVER_URL, {
     cache: 'no-store'
   });
 
