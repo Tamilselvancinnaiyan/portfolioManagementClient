@@ -1,0 +1,9 @@
+'use client';
+import { Eye, EyeOff } from 'lucide-react';
+import { Stock, current, invested, fx, percent } from '../../lib/portfolio';
+import { Money, Change } from '../common/Financial';
+export default function PortfolioSummary({ holdings, hidden, toggle }: {
+    holdings: Stock[];
+    hidden: boolean;
+    toggle: () => void;
+}) { const value = holdings.reduce((a, s) => a + current(s) * fx(s), 0), cost = holdings.reduce((a, s) => a + invested(s) * fx(s), 0), day = holdings.reduce((a, s) => a + s.todayPnl * fx(s), 0); return <section className="summary" aria-label="Portfolio summary"><div className="summary-top"><div><p className="eyebrow">Current Value <span className="currency-label">INR</span></p><h1><Money value={value}/></h1></div><button className="icon-button" aria-label={hidden ? 'Show financial values' : 'Hide financial values'} aria-pressed={hidden} onClick={toggle}>{hidden ? <EyeOff size={18}/> : <Eye size={18}/>}</button></div><div className="summary-metrics"><div><p>Invested Value</p><strong><Money value={cost}/></strong><small>Cost of current holdings</small></div><div><p>1D Returns</p><strong className={hidden ? '' : day >= 0 ? 'positive' : 'negative'}><Money value={day} signed/></strong><small><Change value={percent(day, value - day)}/></small></div><div><p>Total Returns</p><strong className={hidden ? '' : value >= cost ? 'positive' : 'negative'}><Money value={value - cost} signed/></strong><small><Change value={percent(value - cost, cost)}/></small></div><div><p title="Annualized return accounting for the timing of cash flows">XIRR <span className="info-dot">i</span></p><strong>—</strong><small>Requires cash-flow history</small></div></div><div className="summary-foot"><span><i /> Sample portfolio · Prices as of 24 Sep 2026</span><span>USD converted at ₹83.42 · Demo FX</span></div></section>; }
